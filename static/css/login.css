@@ -1,0 +1,134 @@
+
+
+    /* Page Wrapper - Centers the card */
+    .login-page-wrapper {
+        min-height: 80vh; /* Adjust based on navbar/footer height */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f8fafc; /* Light grey background */
+        padding: 20px;
+    }
+
+    /* The Login Card */
+    .login-card {
+        background: #ffffff;
+        width: 100%;
+        max-width: 450px;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2e8f0;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-header h2 {
+        color: #1e293b;
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    .login-header p {
+        color: #64748b;
+        font-size: 0.95rem;
+    }
+
+    /* Input Groups */
+    .input-group {
+        margin-bottom: 20px;
+    }
+
+    .input-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #475569;
+        font-size: 0.9rem;
+    }
+
+    .input-field {
+        display: flex;
+        align-items: center;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 5px 15px;
+        transition: all 0.3s ease;
+    }
+
+    .input-field:focus-within {
+        border-color: #2563eb;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    .input-field .icon {
+        margin-right: 10px;
+        color: #94a3b8;
+    }
+
+    .input-field input {
+        border: none;
+        background: transparent;
+        outline: none;
+        width: 100%;
+        padding: 10px 0;
+        color: #1e293b;
+        font-size: 1rem;
+    }
+
+    /* Actions bar */
+    .form-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        font-size: 0.85rem;
+    }
+
+    .remember-me {
+        color: #64748b;
+        cursor: pointer;
+    }
+
+    .forgot-link {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    /* Login Button */
+    .btn-login {
+        width: 100%;
+        background: #2563eb;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .btn-login:hover {
+        background: #1d4ed8;
+    }
+
+    /* Footer link */
+    .login-footer {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 0.9rem;
+        color: #64748b;
+    }
+
+    .login-footer a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 600;
+    }

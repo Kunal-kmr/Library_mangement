@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Login | LibCore</title>
+{% endblock %}
+
+{% block content %}
+<div class="login-page-wrapper">
+    <div class="login-card">
+        <div class="login-header">
+            <h2>Welcome Back</h2>
+            <p>Please enter your credentials to access your library account.</p>
+        </div>
+
+        <form method="POST" class="login-form">
+            {% csrf_token %}
+            
+            <div class="input-group">
+                <label for="username">Username</label>
+                <div class="input-field">
+                    <span class="icon">👤</span>
+                    <input type="text" name="name" id="username" placeholder="Enter your username" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="input-field">
+                    <span class="icon">🔒</span>
+                    <input type="password" name="passw" id="password" placeholder="Enter your password" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <label class="remember-me">
+                    <input type="checkbox"> Remember me
+                </label>
+                <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn-login">Login to Account</button>
+        </form>
+
+        <div class="login-footer">
+            <p>Don't have an account? <a href="{% url 'sign_url' %}">Create one now</a></p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

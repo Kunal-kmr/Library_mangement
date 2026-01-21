@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Request a Book | LibCore</title>
+{% endblock %}
+
+{% block content %}
+<div class="request-page-wrapper">
+    <div class="request-card">
+        <div class="request-header">
+            <div class="icon-circle">📖</div>
+            <h2>Request a New Book</h2>
+            <p>Can't find what you're looking for? Let us know, and we'll try to add it to our collection.</p>
+        </div>
+
+        <form method="POST" class="request-form">
+            {% csrf_token %}
+            
+            <div class="form-container">
+                <div class="django-form-fields">
+                    {{ form.as_p }}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Submit Request</button>
+                <button type="reset" class="btn-secondary">Clear Form</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

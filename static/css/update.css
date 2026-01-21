@@ -1,0 +1,102 @@
+/* --- Update Page Specific Styles --- */
+.update-page-wrapper {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8fafc;
+    padding: 50px 20px;
+}
+
+.update-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    border-top: 5px solid #2563eb; /* Top accent bar */
+}
+
+/* Back Link */
+.back-link {
+    text-decoration: none;
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.3s;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.back-link:hover {
+    color: #2563eb;
+}
+
+.update-header {
+    margin-bottom: 30px;
+}
+
+.edit-badge {
+    background: #fef3c7;
+    color: #d97706;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.update-header h2 {
+    color: #1e293b;
+    font-size: 1.8rem;
+    margin-top: 10px;
+}
+
+/* Form Layout */
+.django-form-fields p {
+    margin-bottom: 18px;
+}
+
+/* Button Grouping */
+.update-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-update {
+    flex: 2;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-update:hover {
+    background: #1d4ed8;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn-cancel {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    background: #f1f5f9;
+    color: #64748b;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-cancel:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}

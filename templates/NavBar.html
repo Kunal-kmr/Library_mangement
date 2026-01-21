@@ -1,0 +1,97 @@
+<nav class="pro-navbar">
+  <div class="nav-wrapper">
+
+    <!-- Brand -->
+    <a href="{% url 'home_url' %}" class="brand">
+      <span class="logo">📚</span> KK<span class="highlight">.Library</span>
+    </a>
+
+    <!-- Main Links -->
+    <ul class="main-links">
+
+      <li><a href="{% url 'home_url' %}" class="active">Home</a></li>
+      <li><a href="{% url 'about_url' %}">About</a></li>
+      <li><a href="{% url 'contact_url' %}">Contact</a></li>
+
+      {% if user.is_authenticated %}
+        <li><a href="{% url 'book_form_url' %}">Book Request</a></li>
+
+        {% if user.is_superuser %}
+          <li>
+            <a href="{% url 'show_record_url' %}">Show Books</a>
+          </li>
+
+          <!-- ADMIN TAG -->
+          <li
+            style="
+              padding: 6px 14px;
+              border-radius: 999px;
+              font-size: 12px;
+              font-weight: 600;
+              color: white;
+              background: linear-gradient(135deg, #6366f1, #4f46e5);
+              border: 1px solid #4f46e5;
+              box-shadow: 0 4px 12px rgba(79,70,229,0.35);
+              white-space: nowrap;
+            ">
+            Admin: {{ user.username }}
+          </li>
+
+        {% else %}
+
+          <!-- NORMAL USER TAG -->
+          <li
+            style="
+              padding: 6px 14px;
+              border-radius: 999px;
+              font-size: 12px;
+              font-weight: 600;
+              color: #0369a1;
+              background: #e0f2fe;
+              border: 1px solid #bae6fd;
+              white-space: nowrap;
+            ">
+            Member: {{ user.username }}
+          </li>
+
+        {% endif %}
+      {% endif %}
+
+    </ul>
+
+    <!-- Right Side -->
+    <div class="user-actions">
+      {% if user.is_authenticated %}
+
+        <!-- LOGOUT BUTTON -->
+        <a href="{% url 'logout_url' %}"
+           style="
+             padding: 8px 18px;
+             border-radius: 999px;
+             font-size: 14px;
+             font-weight: 600;
+             text-decoration: none;
+             color: #dc2626;
+             background: #fee2e2;
+             border: 1px solid #fecaca;
+             transition: all 0.25s ease;
+           "
+           onmouseover="this.style.background='#dc2626'; this.style.color='white';"
+           onmouseout="this.style.background='#fee2e2'; this.style.color='#dc2626';"
+        >
+          Logout
+        </a>
+
+      {% else %}
+        <div class="profile-dropdown">
+          <button class="drop-btn">👤 Account ▼</button>
+          <div class="dropdown-content">
+            <a href="{% url 'login_url' %}">Login</a>
+            <a href="{% url 'sign_url' %}">Signup</a>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</nav>

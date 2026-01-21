@@ -1,0 +1,135 @@
+/* --- Table Page Layout --- */
+.table-page-container {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 40px;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 30px;
+}
+
+.header-titles h2 {
+    color: var(--dark);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.header-titles p {
+    color: var(--text-muted);
+}
+
+.btn-add {
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* --- Styled Table --- */
+.table-responsive {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.styled-table thead tr {
+    background-color: #f8fafc;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.styled-table th {
+    padding: 15px 20px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+}
+
+.styled-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--slate);
+    vertical-align: middle;
+}
+
+.styled-table tbody tr:hover {
+    background-color: #fcfdfe;
+}
+
+/* --- Table Content Details --- */
+.book-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.book-title {
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 1rem;
+}
+
+.book-author {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #eff6ff;
+    color: var(--primary);
+}
+
+.isbn-text {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+/* --- Action Buttons --- */
+.action-cell {
+    white-space: nowrap;
+}
+
+.btn-icon {
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin-right: 10px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    transition: 0.2s;
+}
+
+.btn-icon.view { background: #f1f5f9; }
+.btn-icon.edit { background: #ecfdf5; }
+.btn-icon.delete { background: #fef2f2; }
+
+.btn-icon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.no-records {
+    text-align: center;
+    padding: 50px !important;
+    color: var(--text-muted);
+    font-style: italic;
+}

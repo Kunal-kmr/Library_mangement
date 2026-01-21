@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    <style>
+    /* 1. The Main Container - The "Pill" */
+    .filter-bar {
+        display: flex;
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 100px; /* Makes it a pill */
+        padding: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        max-width: fit-content;
+        margin: 20px 0;
+        transition: all 0.3s ease;
+    }
+
+    /* Highlight the whole bar when clicking inside */
+    .filter-bar:focus-within {
+        border-color: #2563eb;
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+    }
+
+    /* 2. Individual Input Styling */
+    .filter-bar input, 
+    .filter-bar select {
+        border: none;
+        background: transparent;
+        outline: none;
+        padding: 10px 18px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #1e293b;
+        border-right: 1px solid #e2e8f0; /* The internal dividers */
+    }
+
+    /* Specific widths to keep it tidy */
+    .filter-bar input[name="author"] { width: 180px; }
+    .filter-bar input[name="year"] { width: 90px; }
+    .filter-bar input[name="genre"] { width: 150px; }
+    .filter-bar select { width: 140px; cursor: pointer; border-right: none; }
+
+    /* Remove divider for the last element before buttons */
+    .filter-bar select { border-right: none; }
+
+    /* 3. The Apply Button */
+    .btn-filter {
+        background: #2563eb;
+        color: #ffffff;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        cursor: pointer;
+        margin-left: 10px;
+        transition: background 0.2s;
+    }
+
+    .btn-filter:hover {
+        background: #1d4ed8;
+    }
+
+    /* 4. The Reset Link */
+    .btn-reset {
+        text-decoration: none;
+        color: #64748b;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 0 20px;
+        transition: color 0.2s;
+    }
+
+    .btn-reset:hover {
+        color: #ef4444;
+    }
+
+    /* Placeholder color */
+    ::placeholder { color: #94a3b8; font-weight: 400; }
+</style>
+
+    <title>Manage Books | LibCore</title>
+{% endblock %}
+
+{% block content %}
+<div class="table-page-container">
+
+    <!-- Header -->
+    <div class="table-header">
+        <div class="header-titles">
+            <h2>Book Catalog</h2>
+            <p>Displaying all available records in the library system.</p>
+        </div>
+        <div class="header-actions">
+            <a href="{% url 'book_form_url' %}" class="btn-add">+ Add New Book</a>
+        </div>
+    </div>
+
+    <!-- 🔍 SEARCH + SORT BAR -->
+    <form method="get" class="filter-bar">
+    <input
+        type="text"
+        name="author"
+        placeholder="👤 Author"
+        value="{{ request.GET.author }}"
+    >
+
+    <input
+        type="number"
+        name="year"
+        placeholder="📅 Year"
+        value="{{ request.GET.year }}"
+    >
+
+    <input
+        type="text"
+        name="genre"
+        placeholder="🔖 Genre"
+        value="{{ request.GET.genre }}"
+    >
+
+    <select name="sort">
+        <option value="">↕️ Sort By</option>
+        <option value="title" {% if request.GET.sort == "title" %}selected{% endif %}>Title (A–Z)</option>
+        <option value="publication_year" {% if request.GET.sort == "publication_year" %}selected{% endif %}>Year (Asc)</option>
+        <option value="-publication_year" {% if request.GET.sort == "-publication_year" %}selected{% endif %}>Year (Desc)</option>
+        <option value="copies" {% if request.GET.sort == "copies" %}selected{% endif %}>Copies (Low)</option>
+        <option value="-copies" {% if request.GET.sort == "-copies" %}selected{% endif %}>Copies (High)</option>
+    </select>
+
+    <button type="submit" class="btn-filter">Apply</button>
+    <a href="{% url 'show_record_url' %}" class="btn-reset">Reset</a>
+</form>
+
+    <!-- Table -->
+    <div class="table-responsive">
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Book Details</th>
+                    <th>Genre</th>
+                    <th>Year</th>
+                    <th>ISBN</th>
+                    <th>Available Copies</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ele in form %}
+                <tr>
+                    <td>
+                        <div class="book-info">
+                            <span class="book-title">{{ ele.title }}</span>
+                            <span class="book-author">{{ ele.author }}</span>
+                        </div>
+                    </td>
+                    <td><span class="badge badge-genre">{{ ele.genre }}</span></td>
+                    <td>{{ ele.publication_year }}</td>
+                    <td class="isbn-text">{{ ele.ISBN }}</td>
+                    <td><span class="copy-count">{{ ele.copies }}</span></td>
+                    <td class="action-cell">
+                        <a href="{% url 'view_url' ele.id %}" class="btn-icon view">👁️</a>
+                        <a href="{% url 'update_url' ele.id %}" class="btn-icon edit">✏️</a>
+                        <a href="{% url 'delete_url' ele.id %}" class="btn-icon delete">🗑️</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="no-records">
+                        No books found in the database.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

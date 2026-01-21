@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    <title>Contact Us | KK. Library Help Center</title>
+{% endblock %}
+
+{% block content %}
+<div class="contact-wrapper">
+    <section class="contact-hero">
+        <span class="contact-badge">Support Center</span>
+        <h1>How can we <span>help you?</span></h1>
+        <p>Whether you have a question about our collection, membership, or digital resources, our team is ready to assist.</p>
+    </section>
+
+    <div class="contact-grid">
+        <aside class="contact-info-panel">
+            <div class="info-group">
+                <h3>Our Headquarters</h3>
+                <p>📍 123 Education Lane, Knowledge District<br>Pune, Maharashtra, India</p>
+            </div>
+
+            <div class="info-group">
+                <h3>Opening Hours</h3>
+                <ul class="hours-list">
+                    <li><span>Monday - Friday</span> <strong>09:00 - 20:00</strong></li>
+                    <li><span>Saturday</span> <strong>10:00 - 18:00</strong></li>
+                    <li><span>Sunday</span> <strong class="closed">Closed</strong></li>
+                </ul>
+            </div>
+
+            <div class="info-group">
+                <h3>Direct Lines</h3>
+                <p>📞 +91 020 1234 5678 (General Inquiry)</p>
+                <p>📧 support@kklibrary.com (Resource Help)</p>
+            </div>
+
+            <div class="contact-socials">
+                <a href="#" title="LinkedIn">LN</a>
+                <a href="#" title="Twitter">TW</a>
+                <a href="#" title="Instagram">IG</a>
+            </div>
+        </aside>
+
+        <main class="contact-form-container">
+            <form method="POST" class="pro-contact-form">
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="input-block">
+                        <label>Your Name</label>
+                        <input type="text" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-block">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="input-block">
+                    <label>Inquiry Subject</label>
+                    <select name="subject">
+                        <option value="general">General Inquiry</option>
+                        <option value="membership">Membership Access</option>
+                        <option value="donation">Book Donation</option>
+                        <option value="tech">Technical Support</option>
+                    </select>
+                </div>
+
+                <div class="input-block">
+                    <label>How can we help?</label>
+                    <textarea name="message" placeholder="Describe your request in detail..." rows="6" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-send">
+                    <span>Send Message</span>
+                    <i class="icon-arrow">→</i>
+                </button>
+            </form>
+        </main>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    <title>About Our Legacy | KK. Library</title>
+{% endblock %}
+
+{% block content %}
+<div class="about-wrapper">
+    <section class="about-hero">
+        <div class="container hero-flex">
+            <div class="hero-content">
+                <span class="tag-label">Since 1998</span>
+                <h1 class="display-title">Preserving the Past. <br><span class="highlight">Empowering the Future.</span></h1>
+                <p class="lead-text">KK. Library is more than a collection of books. We are a sanctuary for thinkers, a hub for researchers, and a cornerstone of community growth for over two decades.</p>
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <strong>25+</strong>
+                        <span>Years of Excellence</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>100k+</strong>
+                        <span>Digital Resources</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-graphic">
+                <div class="shape-blob"></div>
+                <div class="main-icon">🏛️</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <div class="container">
+            <div class="centered-header">
+                <h2 class="section-title">Our Foundation</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="values-grid">
+                <article class="value-card">
+                    <div class="icon-circle">📖</div>
+                    <h3>Curated Excellence</h3>
+                    <p>We hand-select every resource to ensure our members have access to the highest quality data and literature.</p>
+                </article>
+                <article class="value-card">
+                    <div class="icon-circle">🌐</div>
+                    <h3>Global Access</h3>
+                    <p>Breaking physical barriers through a high-speed digital infrastructure available to members worldwide.</p>
+                </article>
+                <article class="value-card">
+                    <div class="icon-circle">🛡️</div>
+                    <h3>Safe Learning</h3>
+                    <p>Providing a secure, quiet, and inspiring environment for both physical and digital exploration.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <div class="container">
+            <h2 class="section-title">The Journey</h2>
+            <div class="vertical-timeline">
+                <div class="t-item">
+                    <div class="t-year">1998</div>
+                    <div class="t-info">
+                        <h4>Foundation Stone</h4>
+                        <p>KK. Library was established with a mission to bring world-class literature to the local community.</p>
+                    </div>
+                </div>
+                <div class="t-item">
+                    <div class="t-year">2010</div>
+                    <div class="t-info">
+                        <h4>Digital Expansion</h4>
+                        <p>Transitioned into a hybrid model, integrating our first cloud-based server for research papers.</p>
+                    </div>
+                </div>
+                <div class="t-item">
+                    <div class="t-year">2026</div>
+                    <div class="t-info">
+                        <h4>Smart Library Initiative</h4>
+                        <p>Launching AI-integrated search tools to provide personalized reading paths for every student.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-cta">
+        <div class="cta-card">
+            <h2>Ready to start your journey?</h2>
+            <p>Join thousands of scholars and readers today.</p>
+            <a href="{% url 'sign_url' %}" class="btn-primary">Become a Member</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

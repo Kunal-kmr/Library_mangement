@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="home-container">
+    <header class="welcome-hero">
+        <div class="hero-text">
+            <span class="welcome-badge">Welcome to LibCore Digital</span>
+            <h1>Knowledge for Everyone, <br><span>Available Everywhere.</span></h1>
+            <p>Your portal to world-class literature, research archives, and community events. Explore our physical branches or access our global digital collection.</p>
+            <div class="hero-actions">
+                <a href="#branches" class="btn-primary">Find a Branch</a>
+                <a href="{% url 'show_record_url' %}" class="btn-secondary">Explore Catalog</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-circle">
+                <strong>15</strong>
+                <span>Branches</span>
+            </div>
+            <div class="stat-circle">
+                <strong>24/7</strong>
+                <span>Support</span>
+            </div>
+        </div>
+    </header>
+
+    <section id="branches" class="branch-section">
+        <div class="section-heading">
+            <h2>Our Branches</h2>
+            <p>Visit us at any of our state-of-the-art locations.</p>
+        </div>
+        
+        <div class="branch-grid">
+            <div class="branch-card">
+                <div class="branch-img">🏛️</div>
+                <div class="branch-info">
+                    <h3>Central Library</h3>
+                    <p>Downtown Plaza, Suite 400</p>
+                    <span class="status open">Open Now</span>
+                </div>
+            </div>
+            <div class="branch-card">
+                <div class="branch-img">🏢</div>
+                <div class="branch-info">
+                    <h3>North Campus Branch</h3>
+                    <p>University Circle, Building B</p>
+                    <span class="status open">Open Now</span>
+                </div>
+            </div>
+            <div class="branch-card">
+                <div class="branch-img">🏡</div>
+                <div class="branch-info">
+                    <h3>Riverside Community</h3>
+                    <p>12th Street East, Riverwalk</p>
+                    <span class="status closed">Closed - Opens 9AM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="departments">
+        <div class="dept-container">
+            <div class="dept-box">
+                <div class="dept-icon">📖</div>
+                <h3>Circulation</h3>
+                <p>Manage your borrowings, renewals, and physical book reservations.</p>
+            </div>
+            <div class="dept-box">
+                <div class="dept-icon">💻</div>
+                <h3>Digital Lab</h3>
+                <p>Access E-books, Audiobooks, and online research databases.</p>
+            </div>
+            <div class="dept-box">
+                <div class="dept-icon">🎨</div>
+                <h3>Kids Corner</h3>
+                <p>A dedicated space for young readers with interactive learning tools.</p>
+            </div>
+            <div class="dept-box">
+                <div class="dept-icon">🎓</div>
+                <h3>Research Desk</h3>
+                <p>Professional assistance for academic papers and archival search.</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    <title>{{ form.title }} | Details</title>
+{% endblock %}
+
+{% block content %}
+<div class="detail-page-wrapper">
+    <div class="detail-card">
+        <div class="detail-nav">
+            <a href="{% url 'show_record_url' %}" class="btn-back">← Back to Catalog</a>
+            <div class="edit-tools">
+                <a href="{% url 'update_url' form.id %}" class="btn-edit">Edit Details</a>
+            </div>
+        </div>
+
+        <div class="detail-header">
+            <div class="book-cover-placeholder">📖</div>
+            <div class="header-text">
+                <span class="category-tag">{{ form.genre }}</span>
+                <h1>{{ form.title }}</h1>
+                <p class="author-name">by {{ form.author }}</p>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label">Publication Year</span>
+                <span class="value">{{ form.publication_year }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">ISBN Number</span>
+                <span class="value">{{ form.ISBN }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Available Copies</span>
+                <span class="value status-badge">{{ form.copies }} in stock</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Record ID</span>
+                <span class="value">#LIB-{{ form.id }}</span>
+            </div>
+        </div>
+
+        <div class="detail-footer">
+            <p>Last updated: {% now "jS F Y" %}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

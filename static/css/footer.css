@@ -1,0 +1,131 @@
+:root {
+    --footer-bg: #0f172a; /* Deep blue-black */
+    --footer-text: #94a3b8;
+    --accent: #2563eb;
+    --white: #ffffff;
+}
+
+.pro-footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    padding: 80px 0 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.footer-main {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    padding: 0 40px 60px;
+}
+
+/* Branding Section */
+.footer-logo {
+    color: var(--white);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.footer-logo span { color: var(--accent); }
+
+.brand-info p {
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+/* Links Styling */
+.footer-section h4 {
+    color: var(--white);
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 12px;
+}
+
+.footer-section ul li a {
+    text-decoration: none;
+    color: var(--footer-text);
+    transition: 0.3s color ease;
+}
+
+.footer-section ul li a:hover {
+    color: var(--accent);
+}
+
+/* Newsletter Input */
+.footer-search-bar {
+    display: flex;
+    background: #1e293b;
+    padding: 5px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.footer-search-bar input {
+    background: transparent;
+    border: none;
+    padding: 10px;
+    color: white;
+    outline: none;
+    flex: 1;
+}
+
+.footer-search-bar button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Bottom Bar */
+.footer-legal {
+    border-top: 1px solid #1e293b;
+    padding: 25px 40px;
+}
+
+.legal-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.legal-links a {
+    color: var(--footer-text);
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+    .legal-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
